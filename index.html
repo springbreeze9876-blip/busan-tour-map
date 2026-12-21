@@ -21,6 +21,21 @@
   .lbl{margin-top:2px;background:rgba(255,255,255,.92);border-radius:6px;padding:1px 5px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
   .mk{display:flex;flex-direction:column;align-items:center}
   #map.far .lbl{display:none}
+  .mk.shut .pin{filter:grayscale(1);opacity:.55}
+  .mk.shut .lbl{color:#888}
+  .lbl .tag{color:#d93025;margin-left:3px}
+  .st{margin-top:10px;font-size:14px}
+  .st .s{font-weight:700;margin-right:4px}
+  .st .open{color:#03a94e}.st .shut{color:#d93025}.st .unk{color:#888}
+  .st small{color:#888;margin-left:4px}
+  details.wk{margin-top:4px}
+  details.wk summary{cursor:pointer;color:#1a73e8;font-size:13px}
+  table.hrs{border-collapse:collapse;width:100%;font-size:13px;margin-top:4px}
+  table.hrs td{padding:4px 4px;border-top:1px solid #f0f0f0;vertical-align:top}
+  table.hrs td:first-child{width:72px;color:#555;white-space:nowrap}
+  table.hrs tr.today td{font-weight:700;background:#f3fbf6}
+  table.hrs .x2{color:#777;font-size:12px;font-weight:400}
+  .free{color:#666;font-size:12px;margin-top:4px}
   #sheet{position:absolute;z-index:20;background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.25);overflow:auto;display:none;font-size:14px;line-height:1.5}
   @media (min-width:760px){#sheet{top:60px;right:10px;width:360px;max-height:calc(100% - 70px);border-radius:12px}}
   @media (max-width:759px){#sheet{left:0;right:0;bottom:0;max-height:70%;border-radius:14px 14px 0 0}}
@@ -57,7 +72,85 @@ const SPOTS = [
   "lat": 35.1849505,
   "lng": 129.1263039,
   "naverCat": "국밥",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20211121_165%2F1637503291766Pp9l6_JPEG%2FFCF457D8-57A1-4C1A-A293-D82DF3EBBEB5.jpeg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20211121_165%2F1637503291766Pp9l6_JPEG%2FFCF457D8-57A1-4C1A-A293-D82DF3EBBEB5.jpeg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "09:00",
+      "e": "21:40",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "양산국밥",
@@ -68,7 +161,85 @@ const SPOTS = [
   "lat": 35.1678744,
   "lng": 129.1727522,
   "naverCat": "국밥",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260814_190%2F1786673711280moFlk_JPEG%2FIMG_8709.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260814_190%2F1786673711280moFlk_JPEG%2FIMG_8709.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": "12/25",
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": "성탄절"
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "08:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "합천국밥집",
@@ -79,7 +250,95 @@ const SPOTS = [
   "lat": 35.1112689,
   "lng": 129.1112326,
   "naverCat": "국밥",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20150831_31%2F14409896615752Nm0N_JPEG%2F11872316_0.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20150831_31%2F14409896615752Nm0N_JPEG%2F11872316_0.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "09:10",
+      "e": "19:30",
+      "br": [],
+      "lo": "19:20",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "09:10",
+      "e": "19:30",
+      "br": [],
+      "lo": "19:20",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "09:10",
+      "e": "19:30",
+      "br": [],
+      "lo": "19:20",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "09:10",
+      "e": "19:30",
+      "br": [],
+      "lo": "19:20",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": null,
+      "s": "09:10",
+      "e": "19:30",
+      "br": [],
+      "lo": "19:20",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "09:10",
+      "e": "19:20",
+      "br": [
+       [
+        "14:30",
+        "15:00"
+       ]
+      ],
+      "lo": "19:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "09:10",
+      "e": "19:20",
+      "br": [
+       [
+        "14:30",
+        "15:00"
+       ]
+      ],
+      "lo": "19:10",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "동면식밀면",
@@ -90,7 +349,85 @@ const SPOTS = [
   "lat": 35.1553233,
   "lng": 129.1213922,
   "naverCat": "한식",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240515_137%2F1715732916800opaE9_JPEG%2F1-2.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240515_137%2F1715732916800opaE9_JPEG%2F1-2.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "11:00",
+      "e": "20:30",
+      "br": [],
+      "lo": "20:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "11:00",
+      "e": "20:30",
+      "br": [],
+      "lo": "20:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "11:00",
+      "e": "20:30",
+      "br": [],
+      "lo": "20:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "11:00",
+      "e": "20:30",
+      "br": [],
+      "lo": "20:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": null,
+      "s": "11:00",
+      "e": "20:30",
+      "br": [],
+      "lo": "20:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "11:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:10",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "11:00",
+      "e": "20:30",
+      "br": [],
+      "lo": "20:10",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "상국이네",
@@ -101,7 +438,85 @@ const SPOTS = [
   "lat": 35.1620055,
   "lng": 129.1628895,
   "naverCat": "종합분식",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220703_296%2F1656821666786aS1qY_JPEG%2FDSC09006.JPG"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220703_296%2F1656821666786aS1qY_JPEG%2FDSC09006.JPG",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "10:00",
+      "e": "01:00",
+      "br": [],
+      "lo": "00:30",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "10:00",
+      "e": "01:00",
+      "br": [],
+      "lo": "00:30",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": null,
+      "e": null,
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": "정기휴무 (매주 수요일)"
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "10:00",
+      "e": "01:00",
+      "br": [],
+      "lo": "00:30",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": null,
+      "s": "10:00",
+      "e": "01:00",
+      "br": [],
+      "lo": "00:30",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "10:00",
+      "e": "01:00",
+      "br": [],
+      "lo": "00:30",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "10:00",
+      "e": "01:00",
+      "br": [],
+      "lo": "00:30",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "금수복국 해운대본점",
@@ -112,7 +527,46 @@ const SPOTS = [
   "lat": 35.1623811,
   "lng": 129.1644303,
   "naverCat": "복어요리",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20230811_25%2F16917260079040I0Xp_JPEG%2F%25B1%25DD%25BC%25F6_%25C7%25D8%25BF%25EE%25B4%25EB.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20230811_25%2F16917260079040I0Xp_JPEG%2F%25B1%25DD%25BC%25F6_%25C7%25D8%25BF%25EE%25B4%25EB.jpg",
+  "hours": [
+   {
+    "name": "1층 금수복국",
+    "rows": [
+     {
+      "d": "매일",
+      "date": null,
+      "s": "00:00",
+      "e": "24:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   },
+   {
+    "name": "2층 복요리전문점",
+    "rows": [
+     {
+      "d": "매일",
+      "date": null,
+      "s": "11:00",
+      "e": "22:00",
+      "br": [
+       [
+        "15:00",
+        "17:00"
+       ]
+      ],
+      "lo": "21:00",
+      "blo": "14:00",
+      "note": null
+     }
+    ],
+    "free": "디너 라스트 오더 : 영업종료 1시간 전까지"
+   }
+  ]
  },
  {
   "name": "엣지993",
@@ -123,7 +577,85 @@ const SPOTS = [
   "lat": 35.1563856,
   "lng": 129.1752055,
   "naverCat": "카페,디저트",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240926_88%2F17273417929034ahTt_JPEG%2F0001.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240926_88%2F17273417929034ahTt_JPEG%2F0001.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": "21:45",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": "21:45",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": "21:45",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": "21:45",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": "12/25",
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": "성탄절"
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": "21:45",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "08:30",
+      "e": "22:00",
+      "br": [],
+      "lo": "21:45",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": "라스트오더는 Take out 기준"
+   }
+  ]
  },
  {
   "name": "구름고개카페",
@@ -134,7 +666,25 @@ const SPOTS = [
   "lat": 35.159358,
   "lng": 129.0958158,
   "naverCat": "카페,디저트",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20210528_74%2F16221645599267TQzM_JPEG%2Fhm6eVPP1MhBFayJ5kTOvMOwK.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20210528_74%2F16221645599267TQzM_JPEG%2Fhm6eVPP1MhBFayJ5kTOvMOwK.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "매일",
+      "date": null,
+      "s": "11:00",
+      "e": "22:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "에테르",
@@ -145,7 +695,85 @@ const SPOTS = [
   "lat": 35.0772692,
   "lng": 129.0465053,
   "naverCat": "카페,디저트",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220413_113%2F1649839346750b8TSR_JPEG%2FKakaoTalk_20220413_164938730_06_%25BB%25E7%25BA%25BB.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220413_113%2F1649839346750b8TSR_JPEG%2FKakaoTalk_20220413_164938730_06_%25BB%25E7%25BA%25BB.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "10:00",
+      "e": "21:00",
+      "br": [],
+      "lo": "20:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "10:00",
+      "e": "21:00",
+      "br": [],
+      "lo": "20:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "10:00",
+      "e": "21:00",
+      "br": [],
+      "lo": "20:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "10:00",
+      "e": "21:00",
+      "br": [],
+      "lo": "20:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": "12/25",
+      "s": "09:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": "성탄절"
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "09:00",
+      "e": "21:00",
+      "br": [],
+      "lo": "20:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "09:00",
+      "e": "21:00",
+      "br": [],
+      "lo": "20:00",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": "더 맛있는 브런치로 리뉴얼 중입니다!"
+   }
+  ]
  },
  {
   "name": "EL16.52",
@@ -156,7 +784,85 @@ const SPOTS = [
   "lat": 35.0630559,
   "lng": 129.0194245,
   "naverCat": "카페,디저트",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjAxMjVfNzgg%2FMDAxNzY5MzIwOTEyNTY3.VkaTrPcOxxDdAyDVKLw00YISBpXg_SJjdbFQfJe0Fegg.ENbufwhZsS84kDPMA49fFiECJG0Z9_xTVjenfGypK2Qg.JPEG%2F20260125_145848.jpg.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjAxMjVfNzgg%2FMDAxNzY5MzIwOTEyNTY3.VkaTrPcOxxDdAyDVKLw00YISBpXg_SJjdbFQfJe0Fegg.ENbufwhZsS84kDPMA49fFiECJG0Z9_xTVjenfGypK2Qg.JPEG%2F20260125_145848.jpg.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": "12/25",
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": "성탄절"
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "10:00",
+      "e": "21:30",
+      "br": [],
+      "lo": "21:00",
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": null
+   }
+  ]
  },
  {
   "name": "칠암사계",
@@ -167,7 +873,25 @@ const SPOTS = [
   "lat": 35.2998247,
   "lng": 129.2591596,
   "naverCat": "카페,디저트",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220104_209%2F16412869886359KN5f_JPEG%2F%25C5%25A9%25B1%25E2%25BA%25AF%25C8%25AFIMGL1775-0.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220104_209%2F16412869886359KN5f_JPEG%2F%25C5%25A9%25B1%25E2%25BA%25AF%25C8%25AFIMGL1775-0.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "매일",
+      "date": null,
+      "s": "10:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": "음료 라스트오더 20시30분입니다."
+   }
+  ]
  },
  {
   "name": "영도하늘전망대",
@@ -178,7 +902,8 @@ const SPOTS = [
   "lat": 35.0718838,
   "lng": 129.054831,
   "naverCat": "전망대",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjAxMTlfMTY2%2FMDAxNzY4Nzg5MDg3Njgy.4p7wtoGMWGQahw3U2BfNzu_Dy0dOzcpZwvdx75qgq3wg.IPW77QBA0C6phNU0FVCktsdmkNyxy2UVNONywd8VukAg.JPEG%2F20260115_123440.jpg.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjAxMTlfMTY2%2FMDAxNzY4Nzg5MDg3Njgy.4p7wtoGMWGQahw3U2BfNzu_Dy0dOzcpZwvdx75qgq3wg.IPW77QBA0C6phNU0FVCktsdmkNyxy2UVNONywd8VukAg.JPEG%2F20260115_123440.jpg.jpg",
+  "hours": []
  },
  {
   "name": "오륙도해맞이공원",
@@ -189,7 +914,8 @@ const SPOTS = [
   "lat": 35.10276,
   "lng": 129.1228118,
   "naverCat": "근린공원",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjA5MjBfMTkg%2FMDAxNzg5ODkzMzc3OTU4.cr1q6yOMNVm9uBAN5j6t9LUqn8BHClzo3MEQdW_2pVUg.eJApxzp-Z_rT2cmGvfLUB0SW4mo2ejgN720tYy-Y2Acg.JPEG%2F20260920_155729.jpg.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjA5MjBfMTkg%2FMDAxNzg5ODkzMzc3OTU4.cr1q6yOMNVm9uBAN5j6t9LUqn8BHClzo3MEQdW_2pVUg.eJApxzp-Z_rT2cmGvfLUB0SW4mo2ejgN720tYy-Y2Acg.JPEG%2F20260920_155729.jpg.jpg",
+  "hours": []
  },
  {
   "name": "해동용궁사",
@@ -200,7 +926,25 @@ const SPOTS = [
   "lat": 35.1885552,
   "lng": 129.2232272,
   "naverCat": "절,사찰",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20190927_59%2F1569562115725u6bpj_JPEG%2FzneFazTohGqA-utNQUEPllla.jpg"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20190927_59%2F1569562115725u6bpj_JPEG%2FzneFazTohGqA-utNQUEPllla.jpg",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "매일",
+      "date": null,
+      "s": "04:30",
+      "e": "19:20",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": "입장시간 04:30~18:50"
+   }
+  ]
  },
  {
   "name": "덕미 기장점",
@@ -211,7 +955,85 @@ const SPOTS = [
   "lat": 35.1964129,
   "lng": 129.2278018,
   "naverCat": "카페,디저트",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260326_12%2F1774489300488Uq4nj_PNG%2F1000092825.png"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260326_12%2F1774489300488Uq4nj_PNG%2F1000092825.png",
+  "hours": [
+   {
+    "name": null,
+    "rows": [
+     {
+      "d": "월",
+      "date": null,
+      "s": "11:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "화",
+      "date": null,
+      "s": "11:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "수",
+      "date": null,
+      "s": "11:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "목",
+      "date": null,
+      "s": "11:00",
+      "e": "21:00",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "금",
+      "date": "12/25",
+      "s": "10:30",
+      "e": "21:30",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": "성탄절"
+     },
+     {
+      "d": "토",
+      "date": null,
+      "s": "10:30",
+      "e": "21:30",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     },
+     {
+      "d": "일",
+      "date": null,
+      "s": "10:30",
+      "e": "21:30",
+      "br": [],
+      "lo": null,
+      "blo": null,
+      "note": null
+     }
+    ],
+    "free": "문의전화 010-8773-8288"
+   }
+  ]
  },
  {
   "name": "오시리아 해안산책로",
@@ -222,9 +1044,66 @@ const SPOTS = [
   "lat": 35.197451,
   "lng": 129.2294413,
   "naverCat": "산책로",
-  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MDlfMjY2%2FMDAxNzU3NDAwNDU3NzA0._CXO6iNVYLgA8tZjMCfJM5hhdeAH6qRlLB-YEc8AazQg.bK1FSEFlfmYwTvLpzPTuaRp2cGVgcln6uvKMLwgjAggg.JPEG%2FDSC07630.jpg%232048x1365"
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyNTA5MDlfMjY2%2FMDAxNzU3NDAwNDU3NzA0._CXO6iNVYLgA8tZjMCfJM5hhdeAH6qRlLB-YEc8AazQg.bK1FSEFlfmYwTvLpzPTuaRp2cGVgcln6uvKMLwgjAggg.JPEG%2FDSC07630.jpg%232048x1365",
+  "hours": []
  }
 ];
+
+// ---- 영업 상태 (항상 한국시간 기준) ----
+const DAYS = ['일','월','화','수','목','금','토'];
+const toMin = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const hm = n => { n = ((n % 1440) + 1440) % 1440; return String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0'); };
+// off일 뒤 한국 날짜: {wd: 요일(0=일), md: 'M/D'}
+function kstDay(base, off) {
+  const d = new Date(base.getTime() + 9 * 3600e3 + off * 86400e3);
+  return { wd: d.getUTCDay(), md: (d.getUTCMonth() + 1) + '/' + d.getUTCDate() };
+}
+// 그날 적용할 행: 날짜 지정 행(예: 금(12/25)) > 요일 행 > 매일
+// ponytail: 다른 날짜용 지정 행(예: 12/25 성탄절)을 같은 요일 평일에도 씀 — 네이버가 그 주 금요일 정규시간을 따로 안 줌. 정확도 필요하면 매일 재수집
+function rowFor(sch, day) {
+  const n = DAYS[day.wd];
+  return sch.rows.find(r => r.d === n && r.date === day.md) || sch.rows.find(r => r.d === n && !r.date)
+    || sch.rows.find(r => r.d === n) || sch.rows.find(r => r.d === '매일') || null;
+}
+// 행을 그날 0시 기준 분 구간으로: 자정 넘는 마감·라스트오더·브레이크는 +1440
+function span(r) {
+  if (!r || !r.s) return null;
+  const s = toMin(r.s); let e = toMin(r.e); if (e <= s) e += 1440;
+  const fix = t => { let x = toMin(t); if (x < s) x += 1440; return x; };
+  return { s, e, lo: r.lo ? fix(r.lo) : null, blo: r.blo ? fix(r.blo) : null, br: (r.br || []).map(([a, b]) => [fix(a), fix(b)]) };
+}
+// 반환: {k: 'open'|'break'|'before'|'closed'|'off', s: 상태, d: 설명}
+function schedStatus(sch, now) {
+  const m = Math.floor(((now.getTime() + 9 * 3600e3) % 86400e3) / 60000);
+  const today = kstDay(now, 0), yr = rowFor(sch, kstDay(now, -1)), tr = rowFor(sch, today);
+  const y = span(yr), t = span(tr);
+  const inside = (sp, x) => {
+    if (sp.s === 0 && sp.e >= 1440 && !sp.br.length) return { k: 'open', s: '24시간 영업', d: '' };
+    const b = sp.br.find(([a, c]) => x >= a && x < c);
+    if (b) return { k: 'break', s: '브레이크타임', d: hm(b[1]) + '에 영업 재개' };
+    const nb = sp.br.find(([a]) => x < a);
+    if (nb && sp.blo && x < sp.blo && sp.blo <= nb[0]) return { k: 'open', s: '영업 중', d: hm(sp.blo) + '에 라스트오더 (브레이크 전)' };
+    if (nb) return { k: 'open', s: '영업 중', d: hm(nb[0]) + '에 브레이크타임' };
+    if (sp.lo && x < sp.lo) return { k: 'open', s: '영업 중', d: hm(sp.lo) + '에 라스트오더' };
+    return { k: 'open', s: '영업 중', d: hm(sp.e) + '에 영업 종료' + (sp.lo ? ' (라스트오더 지남)' : '') };
+  };
+  if (y && y.e > 1440 && m + 1440 < y.e) return inside(y, m + 1440); // 어제 열어 자정 넘긴 영업
+  if (!t) return { k: 'off', s: '오늘 휴무', d: (tr && tr.note) || '' };
+  if (m < t.s) return { k: 'before', s: '영업 전', d: hm(t.s) + '에 영업 시작' };
+  if (m < t.e) return inside(t, m);
+  for (let i = 1; i <= 7; i++) {
+    const sp = span(rowFor(sch, kstDay(now, i)));
+    if (sp) return { k: 'closed', s: '영업 종료', d: (i === 1 ? '내일 ' : DAYS[kstDay(now, i).wd] + '요일 ') + hm(sp.s) + ' 영업 시작' };
+  }
+  return { k: 'closed', s: '영업 종료', d: '' };
+}
+const RANK = { open: 0, break: 1, before: 2, closed: 3, off: 4 };
+// 장소 전체 상태: 영업시간이 여러 개(1층/2층)면 가장 열린 쪽. 정보 없으면 null
+function spotStatus(s, now) {
+  if (!s.hours.length) return null;
+  return s.hours.map(h => schedStatus(h, now)).sort((a, b) => RANK[a.k] - RANK[b.k])[0];
+}
+const TAG = { break: '브레이크', before: '영업 전', closed: '영업 종료', off: '휴무' };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sheet = document.getElementById('sheet');
@@ -232,7 +1111,32 @@ const ct = sheet.querySelector('.ct');
 const clearSel = () => document.querySelectorAll('.pin.sel').forEach(e => e.classList.remove('sel'));
 sheet.querySelector('.x').onclick = () => { sheet.style.display = 'none'; clearSel(); };
 
+function hoursHtml(s) {
+  if (!s.hours.length) return '<div class="st"><span class="s unk">영업시간 정보 없음</span><small>네이버에 등록 안 됨</small></div>';
+  const now = new Date(), today = kstDay(now, 0);
+  return s.hours.map(h => {
+    const st = schedStatus(h, now), cls = st.k === 'open' ? 'open' : 'shut';
+    const cur = rowFor(h, today);
+    const rows = h.rows.map(r => {
+      const extra = [];
+      (r.br || []).forEach(([a, b]) => extra.push(`브레이크타임 ${a} - ${b}`));
+      if (r.blo) extra.push(`${r.blo} 라스트오더 (브레이크 전)`);
+      if (r.lo) extra.push(`${r.lo} 라스트오더`);
+      const day = r.d + (r.date ? ` (${r.date})` : '');
+      const main = r.s ? `${r.s} - ${r.e}` : '휴무';
+      return `<tr class="${r === cur ? 'today' : ''}"><td>${esc(day)}</td><td>${esc(main)}${r.note ? ` <span class="x2">${esc(r.note)}</span>` : ''}` +
+        extra.map(x => `<div class="x2">${esc(x)}</div>`).join('') + '</td></tr>';
+    }).join('');
+    return `<div class="st">${h.name ? `<div class="x2" style="color:#555;font-weight:700">${esc(h.name)}</div>` : ''}` +
+      `<span class="s ${cls}">${esc(st.s)}</span>${esc(st.d)}` +
+      `<details class="wk"><summary>요일별 영업시간</summary><table class="hrs">${rows}</table>` +
+      (h.free ? `<div class="free">${esc(h.free)}</div>` : '') + '</details></div>';
+  }).join('') + '<div class="free">영업시간: 네이버 플레이스 2026-12-21 기준</div>';
+}
+
+let current = null;
 function render(s) {
+  current = s;
   const c = CATS[s.cat];
   ct.innerHTML =
     `<img src="${esc(s.photo)}" alt="${esc(s.name)} 사진" referrerpolicy="no-referrer" onerror="this.style.display='none'">` +
@@ -240,6 +1144,7 @@ function render(s) {
     `<h2>${esc(s.name)}</h2>` +
     `<div class="row"><b>주소</b>${esc(s.addr)}</div>` +
     `<div class="row"><b>특징</b>${esc(s.feat)}</div>` +
+    hoursHtml(s) +
     `<a class="nv" href="https://map.naver.com/p/entry/place/${encodeURIComponent(s.naverId)}" target="_blank" rel="noopener">네이버지도에서 보기</a></div>`;
   sheet.style.display = 'block';
   sheet.scrollTop = 0;
@@ -252,6 +1157,7 @@ sdk.onload = () => kakao.maps.load(() => {
   const map = new kakao.maps.Map(document.getElementById('map'), { center: new kakao.maps.LatLng(35.15, 129.12), level: 9 });
   const bounds = new kakao.maps.LatLngBounds();
   const overlays = { food: [], cafe: [], tour: [] };
+  const marks = [];
   SPOTS.forEach(s => {
     const c = CATS[s.cat];
     const pos = new kakao.maps.LatLng(s.lat, s.lng);
@@ -260,6 +1166,7 @@ sdk.onload = () => kakao.maps.load(() => {
     el.className = 'mk';
     el.innerHTML = `<div class="pin" style="background:${c.color}" title="${esc(s.name)}"><span>${c.icon}</span></div><div class="lbl">${esc(s.name)}</div>`;
     el.onclick = () => { clearSel(); el.firstChild.classList.add('sel'); render(s); };
+    marks.push([s, el]);
     overlays[s.cat].push(new kakao.maps.CustomOverlay({ map, position: pos, content: el, yAnchor: 1, clickable: true }));
   });
   // 카테고리 필터 칩 (개수 표시, 누르면 켜고 끄기)
@@ -284,6 +1191,19 @@ sdk.onload = () => kakao.maps.load(() => {
   kakao.maps.event.addListener(map, 'zoom_changed', lbl);
   map.setBounds(bounds, 60, 30, 30, 30);
   lbl();
+  // 영업 안 하는 곳은 핀을 흐리게 + 이름표에 상태. 1분마다 갱신
+  const refresh = () => {
+    const now = new Date();
+    marks.forEach(([s, el]) => {
+      const st = spotStatus(s, now), shut = !!st && st.k !== 'open';
+      el.classList.toggle('shut', shut);
+      el.querySelector('.lbl').innerHTML = esc(s.name) + (shut ? `<span class="tag">${TAG[st.k]}</span>` : '');
+      el.firstChild.title = s.name + (st ? ' · ' + st.s : '');
+    });
+    if (current && sheet.style.display === 'block') { const top = sheet.scrollTop, open = [...sheet.querySelectorAll('details')].map(d => d.open); render(current); sheet.scrollTop = top; sheet.querySelectorAll('details').forEach((d, i) => d.open = open[i]); }
+  };
+  refresh();
+  setInterval(refresh, 60000);
 });
 document.head.appendChild(sdk);
 </script>
