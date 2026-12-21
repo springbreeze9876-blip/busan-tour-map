@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>부산 관광 지도</title>
+<meta property="og:title" content="부산 관광 지도">
+<meta property="og:description" content="식당 · 카페 · 뷰포인트 · 관광지 14곳">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1d1d1f}
+  #map{position:absolute;inset:0}
+  #bar{position:absolute;top:10px;left:10px;right:10px;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+  #bar>*{pointer-events:auto}
+  #title{background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:8px 12px;font-size:15px;font-weight:700}
+  .chip{border:0;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;color:#fff;font-family:inherit}
+  .chip.off{background:#fff !important;color:#888;text-decoration:line-through}
+  .pin{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.4);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .pin span{transform:rotate(45deg);font-size:16px;line-height:1}
+  .pin.sel{outline:3px solid #1d1d1f;outline-offset:1px}
+  .lbl{margin-top:2px;background:rgba(255,255,255,.92);border-radius:6px;padding:1px 5px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .mk{display:flex;flex-direction:column;align-items:center}
+  #map.far .lbl{display:none}
+  #sheet{position:absolute;z-index:20;background:#fff;box-shadow:0 -2px 14px rgba(0,0,0,.25);overflow:auto;display:none;font-size:14px;line-height:1.5}
+  @media (min-width:760px){#sheet{top:60px;right:10px;width:360px;max-height:calc(100% - 70px);border-radius:12px}}
+  @media (max-width:759px){#sheet{left:0;right:0;bottom:0;max-height:70%;border-radius:14px 14px 0 0}}
+  #sheet img{display:block;width:100%;height:210px;object-fit:cover;background:#eee}
+  #sheet .x{position:absolute;right:8px;top:8px;border:0;background:rgba(255,255,255,.9);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  #sheet .bd{padding:12px 16px 18px}
+  #sheet h2{margin:4px 0 2px;font-size:19px}
+  .badge{display:inline-block;color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+  .sub{color:#666;font-size:12px;margin-left:4px}
+  .row{margin-top:8px}
+  .row b{display:inline-block;width:34px;color:#555;font-size:13px}
+  a.nv{display:block;margin-top:14px;padding:11px;border-radius:10px;background:#03c75a;color:#fff;text-align:center;font-weight:700;text-decoration:none;font-size:15px}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="bar"><div id="title">부산 관광 지도</div></div>
+<div id="sheet" role="dialog" aria-label="장소 정보"><button class="x" type="button" aria-label="닫기">✕</button><div class="ct"></div></div>
+<script>
+const KAKAO_KEY = "13ed94de05d6fc0b34c2e1e2e3311ffa"; // 매물지도와 같은 JS 키 (springbreeze9876-blip.github.io 등록됨)
+const CATS = {
+  food: { name: '식당', color: '#e53935', icon: '🍴' },
+  cafe: { name: '카페', color: '#8d5a2b', icon: '☕' },
+  view: { name: '뷰포인트', color: '#1e88e5', icon: '🌅' },
+  tour: { name: '관광지', color: '#2e9d4a', icon: '📍' },
+};
+// 네이버 플레이스 검색 결과 기준 (2026-12-21 수집): 좌표·장소 ID·대표사진
+const SPOTS = [
+ {
+  "name": "양산왕돼지국밥",
+  "cat": "food",
+  "addr": "부산 해운대구 재반로 70 (재송동 1118-7)",
+  "feat": "재송동 돼지국밥·보쌈집. 방문자 리뷰 5천 건 넘는 동네 국밥 명가",
+  "naverId": "11846419",
+  "lat": 35.1849505,
+  "lng": 129.1263039,
+  "naverCat": "국밥",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20211121_165%2F1637503291766Pp9l6_JPEG%2FFCF457D8-57A1-4C1A-A293-D82DF3EBBEB5.jpeg"
+ },
+ {
+  "name": "양산국밥",
+  "cat": "food",
+  "addr": "부산 해운대구 좌동로10번길 75 1층",
+  "feat": "수육백반으로 든든한 한 끼. 농림축산식품부 안심식당, 생방송오늘저녁 돼지국밥 방영. 장산역·중동역 도보 5분",
+  "naverId": "11824365",
+  "lat": 35.1678744,
+  "lng": 129.1727522,
+  "naverCat": "국밥",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20260814_190%2F1786673711280moFlk_JPEG%2FIMG_8709.jpg"
+ },
+ {
+  "name": "합천국밥집",
+  "cat": "food",
+  "addr": "부산 남구 용호로 235",
+  "feat": "미쉐린 가이드 부산 2026. 따로국밥·수육백반, 식객 허영만의 백반기행 방영. 용호동 구버스 종점 맞은편",
+  "naverId": "11872316",
+  "lat": 35.1112689,
+  "lng": 129.1112326,
+  "naverCat": "국밥",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20150831_31%2F14409896615752Nm0N_JPEG%2F11872316_0.jpg"
+ },
+ {
+  "name": "동면식밀면",
+  "cat": "food",
+  "addr": "부산 수영구 광안해변로 251 1층",
+  "feat": "광안리 해변 앞 밀면집. 수육을 듬뿍 올린 물밀면",
+  "naverId": "1252612781",
+  "lat": 35.1553233,
+  "lng": 129.1213922,
+  "naverCat": "한식",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240515_137%2F1715732916800opaE9_JPEG%2F1-2.jpg"
+ },
+ {
+  "name": "상국이네",
+  "cat": "food",
+  "addr": "부산 해운대구 구남로41번길 40-1",
+  "feat": "해운대시장 떡볶이·튀김 분식집. 2TV저녁생생정보 방영, 밤 늦게까지 영업",
+  "naverId": "13573487",
+  "lat": 35.1620055,
+  "lng": 129.1628895,
+  "naverCat": "종합분식",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220703_296%2F1656821666786aS1qY_JPEG%2FDSC09006.JPG"
+ },
+ {
+  "name": "금수복국 해운대본점",
+  "cat": "food",
+  "addr": "부산 해운대구 중동1로43번길 23",
+  "feat": "미쉐린 가이드 부산 2026. 24시간 연중무휴 복국집, 해운대구청 뒤",
+  "naverId": "11672174",
+  "lat": 35.1623811,
+  "lng": 129.1644303,
+  "naverCat": "복어요리",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20230811_25%2F16917260079040I0Xp_JPEG%2F%25B1%25DD%25BC%25F6_%25C7%25D8%25BF%25EE%25B4%25EB.jpg"
+ },
+ {
+  "name": "엣지993",
+  "cat": "cafe",
+  "addr": "부산 해운대구 달맞이길62번길 78",
+  "feat": "달맞이길 바다뷰 카페. 시그니처 블루라떼와 당근케이크",
+  "naverId": "475538812",
+  "lat": 35.1563856,
+  "lng": 129.1752055,
+  "naverCat": "카페,디저트",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20240926_88%2F17273417929034ahTt_JPEG%2F0001.jpg"
+ },
+ {
+  "name": "구름고개카페",
+  "cat": "cafe",
+  "addr": "부산 남구 황령산로 260",
+  "feat": "황령산 중턱 카페. 광안대교 야경이 내려다보이는 뷰",
+  "naverId": "20601129",
+  "lat": 35.159358,
+  "lng": 129.0958158,
+  "naverCat": "카페,디저트",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20210528_74%2F16221645599267TQzM_JPEG%2Fhm6eVPP1MhBFayJ5kTOvMOwK.jpg"
+ },
+ {
+  "name": "에테르",
+  "cat": "cafe",
+  "addr": "부산 영도구 절영로 234",
+  "feat": "영도 해안가 통유리 대형 카페. 층고 높은 실내에서 바다 조망",
+  "naverId": "1115809853",
+  "lat": 35.0772692,
+  "lng": 129.0465053,
+  "naverCat": "카페,디저트",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220413_113%2F1649839346750b8TSR_JPEG%2FKakaoTalk_20220413_164938730_06_%25BB%25E7%25BA%25BB.jpg"
+ },
+ {
+  "name": "EL16.52",
+  "cat": "cafe",
+  "addr": "부산 서구 암남공원로 177",
+  "feat": "암남공원 입구 오션뷰 베이커리 카페. 송도 바다가 바로 앞",
+  "naverId": "1476913552",
+  "lat": 35.0630559,
+  "lng": 129.0194245,
+  "naverCat": "카페,디저트",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjAxMjVfNzgg%2FMDAxNzY5MzIwOTEyNTY3.VkaTrPcOxxDdAyDVKLw00YISBpXg_SJjdbFQfJe0Fegg.ENbufwhZsS84kDPMA49fFiECJG0Z9_xTVjenfGypK2Qg.JPEG%2F20260125_145848.jpg.jpg"
+ },
+ {
+  "name": "칠암사계",
+  "cat": "cafe",
+  "addr": "부산 기장군 일광읍 칠암1길 7-10",
+  "feat": "기장 칠암 바닷가 베이커리 카페. 생활의 달인 방영",
+  "naverId": "1101934691",
+  "lat": 35.2998247,
+  "lng": 129.2591596,
+  "naverCat": "카페,디저트",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20220104_209%2F16412869886359KN5f_JPEG%2F%25C5%25A9%25B1%25E2%25BA%25AF%25C8%25AFIMGL1775-0.jpg"
+ },
+ {
+  "name": "영도하늘전망대",
+  "cat": "view",
+  "addr": "부산 영도구 동삼동 628-66",
+  "feat": "절영해안 위 전망대. 남항 앞바다와 정박 선박, 노을 뷰",
+  "naverId": "583007973",
+  "lat": 35.0718838,
+  "lng": 129.054831,
+  "naverCat": "전망대",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjAxMTlfMTY2%2FMDAxNzY4Nzg5MDg3Njgy.4p7wtoGMWGQahw3U2BfNzu_Dy0dOzcpZwvdx75qgq3wg.IPW77QBA0C6phNU0FVCktsdmkNyxy2UVNONywd8VukAg.JPEG%2F20260115_123440.jpg.jpg"
+ },
+ {
+  "name": "오륙도해맞이공원",
+  "cat": "tour",
+  "addr": "부산 남구 용호동 산197-5",
+  "feat": "오륙도가 바로 보이는 해안 공원. 오륙도 스카이워크, 남파랑길 1코스 시작점",
+  "naverId": "16855395",
+  "lat": 35.10276,
+  "lng": 129.1228118,
+  "naverCat": "근린공원",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fpup-review-phinf.pstatic.net%2FMjAyNjA5MjBfMTkg%2FMDAxNzg5ODkzMzc3OTU4.cr1q6yOMNVm9uBAN5j6t9LUqn8BHClzo3MEQdW_2pVUg.eJApxzp-Z_rT2cmGvfLUB0SW4mo2ejgN720tYy-Y2Acg.JPEG%2F20260920_155729.jpg.jpg"
+ },
+ {
+  "name": "해동용궁사",
+  "cat": "tour",
+  "addr": "부산 기장군 기장읍 용궁길 86",
+  "feat": "바닷가 바위 위에 지어진 사찰. 바다 절벽 풍경과 일출 명소",
+  "naverId": "11737443",
+  "lat": 35.1885552,
+  "lng": 129.2232272,
+  "naverCat": "절,사찰",
+  "photo": "https://search.pstatic.net/common/?type=w560_sharpen&src=https%3A%2F%2Fldb-phinf.pstatic.net%2F20190927_59%2F1569562115725u6bpj_JPEG%2FzneFazTohGqA-utNQUEPllla.jpg"
+ }
+];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sheet = document.getElementById('sheet');
+const ct = sheet.querySelector('.ct');
+const clearSel = () => document.querySelectorAll('.pin.sel').forEach(e => e.classList.remove('sel'));
+sheet.querySelector('.x').onclick = () => { sheet.style.display = 'none'; clearSel(); };
+
+function render(s) {
+  const c = CATS[s.cat];
+  ct.innerHTML =
+    `<img src="${esc(s.photo)}" alt="${esc(s.name)} 사진" referrerpolicy="no-referrer" onerror="this.style.display='none'">` +
+    `<div class="bd"><span class="badge" style="background:${c.color}">${c.icon} ${c.name}</span><span class="sub">${esc(s.naverCat)}</span>` +
+    `<h2>${esc(s.name)}</h2>` +
+    `<div class="row"><b>주소</b>${esc(s.addr)}</div>` +
+    `<div class="row"><b>특징</b>${esc(s.feat)}</div>` +
+    `<a class="nv" href="https://map.naver.com/p/entry/place/${encodeURIComponent(s.naverId)}" target="_blank" rel="noopener">네이버지도에서 보기</a></div>`;
+  sheet.style.display = 'block';
+  sheet.scrollTop = 0;
+}
+
+const sdk = document.createElement('script');
+sdk.src = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_KEY + '&autoload=false';
+sdk.onerror = () => { document.getElementById('map').innerHTML = '<p style="padding:80px 20px;text-align:center">카카오 지도를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.</p>'; };
+sdk.onload = () => kakao.maps.load(() => {
+  const map = new kakao.maps.Map(document.getElementById('map'), { center: new kakao.maps.LatLng(35.15, 129.12), level: 9 });
+  const bounds = new kakao.maps.LatLngBounds();
+  const overlays = { food: [], cafe: [], view: [], tour: [] };
+  SPOTS.forEach(s => {
+    const c = CATS[s.cat];
+    const pos = new kakao.maps.LatLng(s.lat, s.lng);
+    bounds.extend(pos);
+    const el = document.createElement('div');
+    el.className = 'mk';
+    el.innerHTML = `<div class="pin" style="background:${c.color}" title="${esc(s.name)}"><span>${c.icon}</span></div><div class="lbl">${esc(s.name)}</div>`;
+    el.onclick = () => { clearSel(); el.firstChild.classList.add('sel'); render(s); };
+    overlays[s.cat].push(new kakao.maps.CustomOverlay({ map, position: pos, content: el, yAnchor: 1, clickable: true }));
+  });
+  // 카테고리 필터 칩 (개수 표시, 누르면 켜고 끄기)
+  const bar = document.getElementById('bar');
+  Object.entries(CATS).forEach(([k, c]) => {
+    const n = overlays[k].length;
+    if (!n) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.style.background = c.color;
+    b.textContent = `${c.icon} ${c.name} ${n}`;
+    b.setAttribute('aria-pressed', 'true');
+    b.onclick = () => {
+      const on = b.classList.toggle('off');
+      b.setAttribute('aria-pressed', String(!on));
+      overlays[k].forEach(o => o.setMap(on ? null : map));
+    };
+    bar.appendChild(b);
+  });
+  // 멀리서 볼 땐 이름표 숨김 (해운대 쪽 겹침 방지)
+  const mapEl = document.getElementById('map');
+  const lbl = () => mapEl.classList.toggle('far', map.getLevel() > 8);
+  kakao.maps.event.addListener(map, 'zoom_changed', lbl);
+  map.setBounds(bounds, 60, 30, 30, 30);
+  lbl();
+});
+document.head.appendChild(sdk);
+</script>
+</body>
+</html>
